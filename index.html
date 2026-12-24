@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>3301</title>
+<style>
+body{background:#000;color:#d8d8d8;font-family:"Times New Roman",serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;text-align:center;transition:0.3s;overflow:hidden}
+.box{max-width:740px;width:100%;position:relative;z-index:2}
+h1{font-size:28px;font-weight:normal;color:#fff;margin:0 0 15px}
+p{font-size:18px;line-height:1.6;color:#bbb;margin:0 0 20px}
+.mono{font-family:monospace;font-size:14px;color:#666;letter-spacing:2px}
+.code{background:#0a0a0a;border:1px solid #262626;padding:15px;font-family:monospace;font-size:13px;color:#999;text-align:left;word-break:break-all;margin:15px 0;line-height:1.4}
+.sig{margin-top:40px;font-size:15px;color:#555;letter-spacing:5px}
+.adm{background:#060a06;border:1px solid #1f3d1f;padding:20px;text-align:left;font-family:monospace;color:#00ff41}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:12px 0}
+button{background:#0b140b;border:1px solid #245224;color:#00ff41;font-family:monospace;padding:8px;cursor:pointer}
+button:hover{background:#00ff41;color:#000;font-weight:bold}
+.red{border-color:#611;color:#f44;background:#140808}
+.red:hover{background:#f44;color:#000}
+.gold{border-color:#651;color:#fd0;background:#141108}
+.gold:hover{background:#fd0;color:#000}
+.log{background:#020402;border:1px solid #172e17;padding:10px;height:120px;overflow-y:auto;font-size:12px;color:#8c9;margin-top:15px}
+.dot{position:fixed;width:4px;height:4px;background:#fff;border-radius:50%;pointer-events:none;z-index:1}
+.dark{color:#030303;font-family:monospace;font-size:14px;margin-top:35px;cursor:pointer;display:inline-block;padding:10px;border:1px solid #030303;text-decoration:none}
+.dark:hover{color:#060606;border-color:#060606}
+@keyframes shake{0%{transform:translate(4px,4px)}25%{transform:translate(-5px,-3px)}50%{transform:translate(5px,-4px)}75%{transform:translate(-4px,5px)}100%{transform:translate(0,0)}}
+.glitch{animation:shake 0.08s infinite}
+</style>
+</head>
+<body>
+<div class="box" id="app"></div>
+<script>
+const K='#x9k4m2p8q7v1z5w3n6b0c8r4t2y9u1i7o3p5a8s2d4f6g9h1j3k5l7z9x2c4v6b8';
+const IMP='#abyss-7749-x';
+let tm=null;
+const P={
+def:'<svg width="170" viewBox="0 0 200 160" fill="none"><path d="M135 28C122 28 112 38 112 51C112 57 114 62 118 66C106 72 86 74 64 74C45 74 28 66 20 56C16 74 22 98 42 114C62 130 98 134 128 124C152 116 164 98 162 80C160 66 150 58 148 52C156 51 168 49 176 44C166 40 156 38 152 37C149 31 143 28 135 28Z" fill="#141414" stroke="#444" stroke-width="2"/><circle cx="138" cy="43" r="2.5" fill="#888"/></svg><h1>Woops! Just decoys this way.</h1><p>Looks like you cannot guess how to get the message out.</p><div class="mono">/#тфкдуу</div><div class="sig">3301</div>',
+'#secret':'<h1>Первый барьер пройден.</h1><p>Мы ищем высокоинтеллектуальных личностей. Вспомни год, когда всё началось на 4chan.</p><div class="mono">СЛЕДУЮЩИЙ ШАГ: #????</div><div class="sig">3301</div>',
+'#2012':'<h1>4 Января 2012</h1><p>Какую программу нужно использовать, чтобы вытащить сообщение из картинки? (Подсказка: cannot guess...)</p><div class="mono">ВВЕДИ НАЗВАНИЕ: #????????</div><div class="sig">3301</div>',
+'#outguess':'<h1>Сообщение извлечено.</h1><div class="code">Истина записана на страницах нашей священной книги Liber Primus. Перейди к ней (#liber).</div><div class="sig">3301</div>',
+'#liber':'<h1>Liber Primus</h1><p style="font-size:26px;letter-spacing:6px">ᚠ ᚢ ᚦ ᚩ ᚱ ᚳ ᚷ ᚹ ᚻ ᚾ ᛁ</p><p>Какие числа лежат в основе шифрования и цикла цикад? Переведи «простые числа» на английский:</p><div class="mono">#??????</div><div class="sig">3301</div>',
+'#primes':'<h1>Фундамент</h1><div class="code">2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, <b>3301</b>...</div><p>Одно из этих чисел — наше имя.</p><div class="sig">3301</div>',
+'#3301':'<h1>Испытание RSA</h1><p>Расшифруй пакет, прежде чем идти в <b>#omega</b>:</p><div class="code">n = 323 | e = 5<br>[208, 191, 208, 209, 133, 61, 133, 314, 208, 313, 133, 61, 208, 318, 208, 289, 223, 208, 315, 133, 314, 208, 231, 208, 120, 133, 79, 223, 208, 217, 133, 314, 133, 79]</div><div class="mono">Архивы: #void | #gematria | #coordinates | #instinct | #d</div><div class="sig">3301</div>',
+'#d':'<h1>Да это хорошо, ты прошел половину проверки.</h1><p class="mono">Измени светлость экрана, чтобы увидеть невозможное.</p><div id="dotsBox"></div><div><a class="dark" href="#abyss-7749-x">Если ты это видишь — ты подобрал нужную светлость. Нажми сюда: #abyss-7749-x</a></div><div class="sig">3301</div>',
+[IMP]:'<h1 style="color:#a855f7;letter-spacing:3px">НЕВОЗМОЖНЫЙ УЗЕЛ // ABYSS-7749</h1><p>Ты выкрутил светлость и нашёл то, чего не должно существовать. Здесь нет инструкций, нет подсказок и нет выхода.</p><div class="code" style="color:#a855f7;border-color:#3b0764">STATUS: QUANTUM PARADOX<br>ENTROPY: 99.999999%<br>CIPHER: 0xFF9A8B7C6D5E4F3A2B1C0D9E8F7A6B5C4D3E2F1A<br>WARNING: ВРЕМЯ В ЭТОМ СЕКТОРЕ ОСТАНОВЛЕНО.</div><button onmouseover="mv(this)" onclick="winAbyss()" style="border-color:#a855f7;color:#a855f7;background:#120321;position:relative">ВЫЙТИ ИЗ БЕЗДНЫ</button><div class="sig">3301 // IMPOSSIBLE</div>','#omega':'<h1>Поздравляю, ты прошёл проверку.</h1><p>Ты прошёл через приманки, шифры и руны. Храни молчание. Мы свяжемся с тобой.</p><div class="sig">3301 // КОНЕЦ ПУТИ</div>',
+'#decoy':'<h1>Кря.</h1><p>Это всего лишь утка-приманка для тех, кто гадает наугад.</p><div class="sig">DECOY // 3301</div>',
+'#void':'<h1>Пустота</h1><p>Здесь ничего нет.</p><p style="color:#000">Молодец, что выделил текст! Финал: #omega</p><div class="sig">3301</div>',
+'#gematria':'<h1>Gematria Primus</h1><div class="code">ᚠ(F)=2 | ᚢ(U)=3 | ᚦ(TH)=5 | ᚩ(O)=7 | ᚱ(R)=11 | ᚳ(C)=13 | ᚷ(G)=17 | ᚹ(W)=19</div><div class="sig">3301</div>',
+'#instinct':'<h1>Инстинкт</h1><p>«Разум — высшее благо. Не верь ничему слепо. Подвергай сомнению всё».</p><div class="sig">3301</div>',
+'#coordinates':'<h1>Точки (2012)</h1><div class="code">Варшава: 52.2166, 21.0333<br>Сеул: 37.5665, 126.9779<br>Сиэтл: 47.6204, -122.3493<br>Париж: 48.8566, 2.3522</div><div class="sig">3301</div>',
+'#onion':'<h1>Узел Tor закрыт</h1><div class="code">[ERROR] q3mja7073301.onion не отвечает.</div><div class="sig">3301</div>',
+'#404':'<h1>404 // Ошибка внутри ошибки</h1><p>Ты ищешь страницу, которой не существует.</p><div class="sig">3301</div>',
+[K]:'<h1 style="color:#ff3333;font-size:26px;font-weight:bold;">БЛЯТЬ ДА ТЫ ЗАЕБААЛ!!!!!! МЫ УЖЕ НАПИСАЛИ ЧТО ТЫ ПРОШЕЛ ВСЕ ПРОВЕРКИ</h1><div class="code" style="color:#00ff41;border-color:#333;">-----BEGIN RSA-4096 ENCRYPTED MESSAGE-----<br>Version: Cicada-Quantum-Lock v9.9<br>Modulus (n): 4096-bit Prime Product [UNFACTORABLE]<br><br>MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA9x8k2m4p7q1v5z3w8n6b0<br>c4r2t9y1u7i3o5p8a2s4d6f9g1h3j5k7l9z2x4c6v8b0n2m4q6w8e0r2t4y6u8i0<br>o2p4a6s8d0f2g4h6j8k0l2z4x6c8v0b2n4m6q8w0e2r4t6y8u0i2o4p6a8s0d2f4<br>g6h8j0k2l4z6x8c0v2b4n6m8q0w2e4r6t8y0u2i4o6p8a0s2d4f6g8h0j2k4l6z8<br>x0c2v4b6n8m0q2w4e6r8t0y2u4i6o8p0a2s4d6f8g0h2j4k6l8z0x2c4v6b8n0m2<br>q4w6e8r0t2y4u6i8o0p2a4s6d8f0g2h4j6k8l0z2x4c6v8b0n2m4q6w8e0r2t4y6<br>-----END RSA-4096 ENCRYPTED MESSAGE-----</div><p style="color:#ffd700;font-size:20px;">Этот код расшифрует только квантовый компьютер!</p><h1 style="color:#ff3333;font-size:32px;margin-top:25px;">ПОКА НА 10000 ЛЕТ!!!!!!!!!</h1><div class="sig">3301 // END OF TRANSMISSION</div>',
+'#admin':'<div class="adm"><b>⚡ 3301 // ROOT PANEL</b><br><br><small>ТЕЛЕПОРТ ПО УЗЛАМ:</small><div class="grid"><button onclick="go(\'\')">Главная</button><button onclick="go(\'#secret\')">#secret</button><button onclick="go(\'#2012\')">#2012</button><button onclick="go(\'#outguess\')">#outguess</button><button onclick="go(\'#liber\')">#liber</button><button onclick="go(\'#primes\')">#primes</button><button onclick="go(\'#3301\')">#3301</button><button class="gold" onclick="go(\'#d\')">#d (Точки)</button><button style="border-color:#a855f7;color:#a855f7" onclick="go(IMP)">Невозможный сайт</button><button class="gold" onclick="go(\'#omega\')">#omega</button><button class="red" onclick="go(K)">СЕКРЕТНЫЙ ФИНАЛ</button><button onclick="go(\'#decoy\')">#decoy</button><button onclick="go(\'#void\')">#void</button><button onclick="go(\'#gematria\')">#gematria</button><button onclick="go(\'#instinct\')">#instinct</button><button onclick="go(\'#coordinates\')">#coordinates</button><button onclick="go(\'#onion\')">#onion</button><button onclick="go(\'#404\')">#404</button></div><small>ИНСТРУМЕНТЫ:</small><div class="grid"><button class="red" onclick="cpK()">Копировать финал</button><button class="gold" onclick="allP()">Все секреты</button><button onclick="rsa()">Взлом RSA</button><button onclick="snd()">Звук 3301</button><button class="red" onclick="alrt()">Тревога</button><button class="red" onclick="boom()">Уничтожить</button></div><div id="all" style="display:none;font-size:12px;margin-top:10px;color:#ad8;word-break:break-all">Маршруты: #secret, #2012, #outguess, #liber, #primes, #3301, #d, '+IMP+', #omega, #decoy, #void, #gematria, #instinct, #coordinates, #onion, #404, '+K+'</div><div class="log" id="lg">> Консоль 3301 активна...</div></div>'
+};
+function dots(){clearInterval(tm);const box=document.getElementById('dotsBox');if(!box)return;box.innerHTML='';for(let i=0;i<35;i++){const d=document.createElement('div');d.className='dot';box.appendChild(d);}tm=setInterval(()=>{const ds=document.querySelectorAll('.dot');ds.forEach(d=>{d.style.top=Math.random()*100+'vh';d.style.left=Math.random()*100+'vw';});},10);}
+function mv(b){b.style.left=(Math.random()*260-130)+'px';b.style.top=(Math.random()*120-60)+'px';}
+function winAbyss(){snd();document.body.classList.add('glitch');document.body.style.background='#240046';setTimeout(()=>{document.body.classList.remove('glitch');document.body.style.background='#000';document.getElementById('app').innerHTML='<h1 style="color:#00ff41;letter-spacing:2px">⚡ ТЫ СЛОМАЛ РЕАЛЬНОСТЬ 3301 ⚡</h1><p>Никто не должен был поймать эту кнопку, но ты обошёл систему.</p><div class="code" style="color:#fd0;border-color:#651">SECRET ACHIEVEMENT: [QUANTUM BREAKER]<br>НАГРАДА: ПРЯМОЙ ПОРТАЛ В ФИНАЛ РАЗБЛОКИРОВАН.</div><button class="gold" onclick="go(\'#omega\')">ВОЙТИ В #OMEGA</button>';},1500);}
+function lg(t){const l=document.getElementById('lg');if(l){l.innerHTML+='<br>> '+t;l.scrollTop=l.scrollHeight;}}
+function go(h){location.hash=h;if(!h)ren();}
+function cpK(){navigator.clipboard.writeText(location.origin+location.pathname+K);lg('Неподбираемая ссылка скопирована!');}
+function allP(){const a=document.getElementById('all');a.style.display=a.style.display==='none'?'block':'none';lg('Список узлов открыт.');}
+function rsa(){lg('Взлом n=323 (17x19), d=173...');setTimeout(()=>lg('ОТВЕТ: "потратил время зря"'),800);}
+let r=0;function alrt(){r=!r;document.body.style.background=r?'#200':'#000';lg(r?'КРАСНАЯ ТРЕВОГА!':'Тревога снята.');}
+function snd(){lg('Сигнал 330.1 Гц...');try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=330.1;g.gain.value=0.1;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+1.2);}catch(e){}}
+function boom(){lg('УНИЧТОЖЕНИЕ...');setTimeout(()=>document.getElementById('app').innerHTML='<h1 style="color:#f33">[TERMINATED]</h1><button onclick="ren()">Восстановить</button>',900);}
+function ren(){const h=location.hash.toLowerCase();document.getElementById('app').innerHTML=P[h]||P.def;if(h==='#d')dots();else clearInterval(tm);}
+ren();window.onhashchange=ren;
+</script>
+</body>
+</html>
